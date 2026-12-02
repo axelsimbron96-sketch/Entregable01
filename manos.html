@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Línea entre los dedos índices</title>
+  <link rel="stylesheet" href="styles/styles.css">
+</head>
+<body>
+  <main class="contenedor">
+    <a href="index.html">Volver al inicio</a>
+    <h1>Línea entre los dedos índices</h1>
+    <p>Muestra ambas manos y acerca los índices para guardar la foto. Sepáralos antes de tomar otra.</p>
+    <div class="controles">
+      <button id="iniciar" type="button" disabled>Activar cámara</button>
+      <button id="detener" type="button" disabled>Apagar cámara</button>
+    </div>
+    <p id="estado" class="nota" role="status">Cámara apagada.</p>
+    <div id="ml5-result" class="lienzo"></div>
+    <p><a id="descarga" download="foto-indices.png" hidden>Descargar última foto (PNG)</a></p>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/p5@2.3.2/lib/p5.js"></script>
+  <script src="https://unpkg.com/ml5@1.5.0/dist/ml5.min.js"></script>
+  <script src="camara.js"></script>
+  <script>
+    let handPose;
+    let video;
+    let lienzo;
+    let hands = [];
+    let dedosJuntos = false;
+    const descarga = document.querySelector('#descarga');
+
+    // 1. Preparar el lienzo y los controles.
+    function setup() {
+      lienzo = createCanvas(640, 480);
+      lienzo.parent('ml5-result');
+      prepararControles(iniciarDeteccion, detenerDeteccion);
+    }
+
+    async function iniciarDeteccion(senal) {
+      if (!handPose) handPose = await ml5.handPose({ maxHands: 2 });
+      video = await abrirCamara(senal);
+      handPose.detectStart(video, gotHands);
+    }
+
+    function detenerDeteccion() {
+      if (video) handPose.detectStop();
+      cerrarCamara(video);
+      video = null;
+      hands = [];
+      dedosJuntos = false;
+    }
+
+    // 2. Dibujar una línea entre las puntas de los índices (punto 8).
+    function draw() {
+      background(32, 40, 54);
+      if (!video) return;
+
+      image(video, 0, 0, width, height);
+      if (hands.length < 2) {
+        mostrarEstado('Muestra las dos manos a la cámara.');
+        return;
+      }
+
+      const indice1 = hands[0].keypoints[8];
+      const indice2 = hands[1].keypoints[8];
+      stroke('#ffcb45');
+      strokeWeight(5);
+      line(indice1.x, indice1.y, indice2.x, indice2.y);
+      noStroke();
+      fill('#65ff96');
+      circle(indice1.x, indice1.y, 12);
+      circle(indice2.x, indice2.y, 12);
+
+      const distancia = dist(indice1.x, indice1.y, indice2.x, indice2.y);
+      if (distancia > width * 0.09) dedosJuntos = false;
+      if (distancia < width * 0.06 && !dedosJuntos) {
+        dedosJuntos = true;
+        guardarFoto();
+      }
+      mostrarEstado(dedosJuntos ? 'Foto lista. Separa los índices para tomar otra.' : 'Acerca los índices para tomar la foto.');
+    }
+
+    // Dibujar el marco antes de exportar para que también salga en el PNG.
+    function guardarFoto() {
+      const grosor = 26;
+      noFill();
+      stroke('#244b8c');
+      strokeWeight(grosor);
+      rect(grosor / 2, grosor / 2, width - grosor, height - grosor);
+
+      descarga.href = lienzo.elt.toDataURL('image/png');
+      descarga.hidden = false;
+      descarga.click();
+    }
+
+    // 3. Recibir los resultados del modelo.
+    function gotHands(resultados) {
+      if (video) hands = resultados;
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clasificador de imágenes</title>
+  <link rel="stylesheet" href="styles/styles.css">
+</head>
+<body>
+  <main class="contenedor">
+    <a href="index.html">Volver al inicio</a>
+    <h1>Clasificador de imágenes</h1>
+    <p>Selecciona una miniatura para que MobileNet analice la foto.</p>
+    <div class="miniaturas" aria-label="Fotos disponibles">
+      <button type="button" aria-label="Seleccionar foto 1" aria-pressed="true"><img src="images/animal1.jpg" alt=""></button>
+      <button type="button" aria-label="Seleccionar foto 2" aria-pressed="false"><img src="images/animal2.jpg" alt=""></button>
+      <button type="button" aria-label="Seleccionar foto 3" aria-pressed="false"><img src="images/animal3.jpg" alt=""></button>
+    </div>
+    <img id="foto" class="foto" src="images/animal1.jpg" alt="Foto 1 seleccionada">
+    <p id="estado" class="nota" role="status">Cargando MobileNet…</p>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/p5@2.3.2/lib/p5.js"></script>
+  <script src="https://unpkg.com/ml5@1.5.0/dist/ml5.min.js"></script>
+  <script>
+    let classifier;
+    let solicitud = 0;
+    const foto = document.querySelector('#foto');
+    const estado = document.querySelector('#estado');
+    const miniaturas = document.querySelectorAll('.miniaturas button');
+
+    // 1. Cargar el modelo y conectar los botones.
+    async function setup() {
+      noCanvas();
+      miniaturas.forEach((boton, indice) => {
+        boton.addEventListener('click', () => seleccionarFoto(boton, indice));
+      });
+
+      try {
+        classifier = await ml5.imageClassifier('MobileNet');
+        await clasificarFoto();
+      } catch (error) {
+        estado.textContent = 'No se pudo cargar MobileNet. Revisa tu conexión y recarga la página.';
+        console.error(error);
+      }
+    }
+
+    // 2. Cambiar la foto grande y analizarla.
+    function seleccionarFoto(boton, indice) {
+      miniaturas.forEach((miniatura) => {
+        miniatura.setAttribute('aria-pressed', miniatura === boton);
+      });
+      foto.src = boton.querySelector('img').src;
+      foto.alt = `Foto ${indice + 1} seleccionada`;
+      if (classifier) clasificarFoto();
+    }
+
+    async function clasificarFoto() {
+      const turno = ++solicitud;
+      estado.textContent = 'Analizando imagen…';
+
+      try {
+        const imagen = await loadImage(foto.src);
+        const resultados = await classifier.classify(imagen, 1);
+        // Ignorar resultados anteriores si ya se eligió otra miniatura.
+        if (turno === solicitud) gotResults(resultados);
+      } catch (error) {
+        if (turno === solicitud) estado.textContent = 'No se pudo analizar la imagen.';
+        console.error(error);
+      }
+    }
+
+    // 3. Convertir la confianza decimal a porcentaje.
+    function gotResults(resultados) {
+      if (resultados.length === 0) {
+        estado.textContent = 'El modelo no devolvió una predicción.';
+        return;
+      }
+      const resultado = resultados[0];
+      const confianza = (resultado.confidence * 100).toFixed(2);
+      estado.textContent = `Predicción: ${resultado.label} · Confianza: ${confianza}%`;
+    }
+  </script>
+</body>
+</html>

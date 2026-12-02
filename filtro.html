@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Filtro dinámico de lentes</title>
+  <link rel="stylesheet" href="styles/styles.css">
+</head>
+<body>
+  <main class="contenedor">
+    <a href="index.html">Volver al inicio</a>
+    <h1>Filtro dinámico de lentes</h1>
+    <p>Mira a la cámara para colocar un círculo sobre cada ojo.</p>
+    <div class="controles">
+      <button id="iniciar" type="button" disabled>Activar cámara</button>
+      <button id="detener" type="button" disabled>Apagar cámara</button>
+      <button id="mostrar-lentes" type="button" disabled>Mostrar lentes</button>
+      <button id="ocultar-lentes" type="button">Ocultar lentes</button>
+    </div>
+    <p id="estado" class="nota" role="status">Cámara apagada.</p>
+    <div id="ml5-result" class="lienzo"></div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/p5@2.3.2/lib/p5.js"></script>
+  <script src="https://unpkg.com/ml5@1.5.0/dist/ml5.min.js"></script>
+  <script src="camara.js"></script>
+  <script>
+    let faceMesh;
+    let video;
+    let faces = [];
+    let lentesActivos = true;
+    const mostrarLentes = document.querySelector('#mostrar-lentes');
+    const ocultarLentes = document.querySelector('#ocultar-lentes');
+
+    // 1. Preparar el lienzo y los controles.
+    function setup() {
+      createCanvas(640, 480).parent('ml5-result');
+      prepararControles(iniciarDeteccion, detenerDeteccion);
+      mostrarLentes.addEventListener('click', () => cambiarLentes(true));
+      ocultarLentes.addEventListener('click', () => cambiarLentes(false));
+    }
+
+    async function iniciarDeteccion(senal) {
+      if (!faceMesh) faceMesh = await ml5.faceMesh({ maxFaces: 1 });
+      video = await abrirCamara(senal);
+      faceMesh.detectStart(video, gotFaces);
+    }
+
+    function detenerDeteccion() {
+      if (video) faceMesh.detectStop();
+      cerrarCamara(video);
+      video = null;
+      faces = [];
+    }
+
+    function cambiarLentes(activos) {
+      lentesActivos = activos;
+      mostrarLentes.disabled = activos;
+      ocultarLentes.disabled = !activos;
+    }
+
+    // 2. Usar el centro de cada ojo para colocar los dos círculos.
+    function draw() {
+      background(32, 40, 54);
+      if (!video) return;
+
+      image(video, 0, 0, width, height);
+      if (!lentesActivos || faces.length === 0) return;
+
+      const izquierdo = faces[0].leftEye;
+      const derecho = faces[0].rightEye;
+      const separacion = dist(izquierdo.centerX, izquierdo.centerY, derecho.centerX, derecho.centerY);
+      const diametro = separacion * 0.65;
+
+      noFill();
+      stroke('#ffcb45');
+      strokeWeight(6);
+      circle(izquierdo.centerX, izquierdo.centerY, diametro);
+      circle(derecho.centerX, derecho.centerY, diametro);
+    }
+
+    // 3. Recibir los resultados del modelo.
+    function gotFaces(resultados) {
+      if (!video) return;
+      faces = resultados;
+      mostrarEstado(faces.length ? 'Rostro detectado.' : 'Buscando un rostro…');
+    }
+  </script>
+</body>
+</html>

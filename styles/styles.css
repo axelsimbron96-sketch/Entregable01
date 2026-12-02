@@ -1,0 +1,63 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 24px 12px;
+  background: #edf1f6;
+  color: #202836;
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.5;
+}
+
+.contenedor {
+  width: min(100%, 780px);
+  margin: 0 auto;
+  padding: clamp(16px, 5vw, 32px);
+  background: white;
+  border: 1px solid #ccd5e2;
+  border-radius: 8px;
+}
+
+h1 { margin: 10px 0 6px; color: #244b8c; font-size: clamp(1.6rem, 5vw, 2.2rem); line-height: 1.2; }
+a { color: #244b8c; }
+.nota { background: #edf3ff; padding: 10px 12px; border-left: 4px solid #244b8c; }
+
+.inicio {
+  max-width: 420px;
+  text-align: center;
+}
+
+.ejercicios {
+  display: grid;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.ejercicios a {
+  padding: 10px;
+  border: 1px solid #244b8c;
+  border-radius: 4px;
+  text-decoration: none;
+}
+
+.ejercicios a:hover, .ejercicios a:focus-visible {
+  background: #edf3ff;
+}
+
+.controles, .miniaturas { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+button, select { font: inherit; padding: 8px 12px; border: 1px solid #244b8c; border-radius: 4px; }
+button { color: white; background: #244b8c; cursor: pointer; }
+button:disabled { opacity: .55; cursor: default; }
+select { color: #202836; background: white; }
+
+.miniaturas { margin-bottom: 12px; }
+.miniaturas button { width: 88px; padding: 3px; border: 2px solid #ccd5e2; background: white; }
+.miniaturas button[aria-pressed="true"] { border-color: #244b8c; }
+.miniaturas img { display: block; width: 100%; height: 60px; object-fit: cover; }
+.foto { display: block; width: 100%; height: 320px; object-fit: contain; background: #f4f6fa; }
+.lienzo canvas { display: block; max-width: 100%; height: auto !important; border-radius: 4px; }
+
+@media (max-width: 440px) {
+  .foto { height: 240px; }
+  .miniaturas button { width: 72px; }
+}

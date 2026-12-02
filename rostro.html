@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Partes del rostro</title>
+  <link rel="stylesheet" href="styles/styles.css">
+</head>
+<body>
+  <main class="contenedor">
+    <a href="index.html">Volver al inicio</a>
+    <h1>Partes del rostro</h1>
+    <p>Activa la cámara y elige la parte que quieres marcar.</p>
+    <div class="controles">
+      <label for="parte">Mostrar</label>
+      <select id="parte">
+        <option value="todo">Todo el rostro</option>
+        <option value="ojos">Ojos</option>
+        <option value="boca">Boca</option>
+      </select>
+      <button id="iniciar" type="button" disabled>Activar cámara</button>
+      <button id="detener" type="button" disabled>Apagar cámara</button>
+    </div>
+    <p id="estado" class="nota" role="status">Cámara apagada.</p>
+    <div id="ml5-result" class="lienzo"></div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/p5@2.3.2/lib/p5.js"></script>
+  <script src="https://unpkg.com/ml5@1.5.0/dist/ml5.min.js"></script>
+  <script src="camara.js"></script>
+  <script>
+    let faceMesh;
+    let video;
+    let faces = [];
+    const parte = document.querySelector('#parte');
+
+    // 1. Preparar el lienzo y los controles.
+    function setup() {
+      createCanvas(640, 480).parent('ml5-result');
+      prepararControles(iniciarDeteccion, detenerDeteccion);
+    }
+
+    async function iniciarDeteccion(senal) {
+      if (!faceMesh) faceMesh = await ml5.faceMesh({ maxFaces: 1 });
+      video = await abrirCamara(senal);
+      faceMesh.detectStart(video, gotFaces);
+    }
+
+    function detenerDeteccion() {
+      if (video) faceMesh.detectStop();
+      cerrarCamara(video);
+      video = null;
+      faces = [];
+    }
+
+    // 2. Dibujar el video y los puntos de la parte seleccionada.
+    function draw() {
+      background(32, 40, 54);
+      if (!video) return;
+
+      image(video, 0, 0, width, height);
+      if (faces.length === 0) return;
+
+      const face = faces[0];
+      if (parte.value === 'ojos') {
+        marcarPuntos(face.leftEye.keypoints, '#55e5ff', 5);
+        marcarPuntos(face.rightEye.keypoints, '#55e5ff', 5);
+      } else if (parte.value === 'boca') {
+        marcarPuntos(face.lips.keypoints, '#ff7a9f', 5);
+      } else {
+        marcarPuntos(face.keypoints, '#65ff96', 3);
+      }
+    }
+
+    function marcarPuntos(puntos, color, diametro) {
+      noStroke();
+      fill(color);
+      for (const punto of puntos) circle(punto.x, punto.y, diametro);
+    }
+
+    // 3. Recibir los resultados del modelo.
+    function gotFaces(resultados) {
+      if (!video) return;
+      faces = resultados;
+      mostrarEstado(faces.length ? 'Rostro detectado.' : 'Buscando un rostro…');
+    }
+  </script>
+</body>
+</html>
