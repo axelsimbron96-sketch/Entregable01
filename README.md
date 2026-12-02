@@ -1,6 +1,6 @@
 # Trabajo final de visión por computadora
 
-Proyecto estudiantil basado en los ejemplos de `ml5.rar`. Usa p5.js 2.3.2 para mostrar imágenes y dibujar en el lienzo, y ml5.js 1.5.0 para ejecutar los modelos en el navegador.
+Proyecto estudiantil basado en los ejemplos de `ml5.rar`. Usa Bootstrap 5 para el diseño, p5.js 2.3.2 para mostrar imágenes y dibujar en el lienzo, y ml5.js 1.5.0 para ejecutar los modelos en el navegador.
 
 ## Cómo abrirlo
 
@@ -21,8 +21,8 @@ Entra a [localhost:5500](http://localhost:5500) y selecciona un ejercicio. Neces
 | `rostro.html` | Usa FaceMesh para dibujar los puntos de la parte seleccionada en la lista. |
 | `filtro.html` | Dibuja dos círculos en los centros de los ojos. Los botones encienden y apagan el filtro. |
 | `manos.html` | Usa HandPose para unir los puntos 8 de las dos manos. Si la distancia es menor al 6 % del ancho del lienzo, guarda un PNG con marco. |
-| `camara.js` | Pide el permiso de cámara y comparte los controles de inicio y apagado. |
-| `styles/styles.css` | Contiene los estilos de todas las páginas. |
+| `js/camara.js` | Pide el permiso de cámara y comparte los controles de inicio y apagado. |
+| `styles/styles.css` | Ajusta el tamaño de las fotos y el lienzo sobre los estilos de Bootstrap. |
 | `images/` | Contiene las tres fotos JPG tomadas de `ml5.rar`. |
 
 Como en los ejemplos de clase, `setup()` prepara el ejercicio, `draw()` actualiza el lienzo de los ejercicios con cámara y `gotResults`, `gotFaces` o `gotHands` recibe el resultado del modelo. Si el navegador bloquea la descarga automática, el ejercicio de manos deja visible el enlace **Descargar última foto (PNG)**.

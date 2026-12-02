@@ -4,26 +4,27 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Filtro dinámico de lentes</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
   <link rel="stylesheet" href="styles/styles.css">
 </head>
-<body>
-  <main class="contenedor">
-    <a href="index.html">Volver al inicio</a>
-    <h1>Filtro dinámico de lentes</h1>
-    <p>Mira a la cámara para colocar un círculo sobre cada ojo.</p>
-    <div class="controles">
-      <button id="iniciar" type="button" disabled>Activar cámara</button>
-      <button id="detener" type="button" disabled>Apagar cámara</button>
-      <button id="mostrar-lentes" type="button" disabled>Mostrar lentes</button>
-      <button id="ocultar-lentes" type="button">Ocultar lentes</button>
+<body class="bg-body-tertiary py-4 px-2">
+  <main class="container contenedor bg-white border rounded-3 p-3 p-sm-4">
+    <a class="link-secondary" href="index.html">Volver al inicio</a>
+    <h1 class="h2 mt-3 mb-2">Filtro dinámico de lentes</h1>
+    <p class="text-body-secondary">Mira a la cámara para colocar un círculo sobre cada ojo.</p>
+    <div class="controles d-flex flex-wrap align-items-center gap-2 mb-3">
+      <button class="btn btn-primary" id="iniciar" type="button" disabled>Activar cámara</button>
+      <button class="btn btn-outline-secondary" id="detener" type="button" disabled>Apagar cámara</button>
+      <button class="btn btn-outline-primary" id="mostrar-lentes" type="button" disabled>Mostrar lentes</button>
+      <button class="btn btn-outline-secondary" id="ocultar-lentes" type="button">Ocultar lentes</button>
     </div>
-    <p id="estado" class="nota" role="status">Cámara apagada.</p>
+    <p id="estado" class="alert alert-light border py-2" role="status">Cámara apagada.</p>
     <div id="ml5-result" class="lienzo"></div>
   </main>
 
   <script src="https://cdn.jsdelivr.net/npm/p5@2.3.2/lib/p5.js"></script>
   <script src="https://unpkg.com/ml5@1.5.0/dist/ml5.min.js"></script>
-  <script src="camara.js"></script>
+  <script src="js/camara.js"></script>
   <script>
     let faceMesh;
     let video;

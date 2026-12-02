@@ -1,61 +1,86 @@
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  padding: 24px 12px;
-  background: #edf1f6;
-  color: #202836;
-  font-family: Arial, Helvetica, sans-serif;
-  line-height: 1.5;
+/* Portada de los ejercicios */
+.pagina-panel {
+  min-height: 100vh;
+  background: #f2f5f9;
+  color: #162b46;
 }
 
-.contenedor {
-  width: min(100%, 780px);
-  margin: 0 auto;
-  padding: clamp(16px, 5vw, 32px);
-  background: white;
-  border: 1px solid #ccd5e2;
-  border-radius: 8px;
+.panel-inicio { max-width: 1020px; }
+
+.panel-cabecera {
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+  background: #173554;
+  color: white;
 }
 
-h1 { margin: 10px 0 6px; color: #244b8c; font-size: clamp(1.6rem, 5vw, 2.2rem); line-height: 1.2; }
-a { color: #244b8c; }
-.nota { background: #edf3ff; padding: 10px 12px; border-left: 4px solid #244b8c; }
-
-.inicio {
-  max-width: 420px;
-  text-align: center;
+.panel-cabecera h1 {
+  font-size: clamp(2rem, 5vw, 3rem);
+  letter-spacing: -0.03em;
 }
 
-.ejercicios {
+.panel-ejercicio {
+  color: #162b46;
+  border-color: #dbe4ee;
+  border-radius: .75rem;
+}
+
+.panel-ejercicio:hover {
+  border-color: #7e9ec3;
+  box-shadow: 0 4px 14px #17355412;
+}
+
+.panel-ejercicio:focus-visible {
+  outline: 3px solid #2767a7;
+  outline-offset: 3px;
+}
+
+.panel-icono {
   display: grid;
-  gap: 10px;
-  margin-top: 20px;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: .5rem;
+  background: #e9f1fb;
+  color: #23558e;
+  font-size: 1.375rem;
 }
 
-.ejercicios a {
-  padding: 10px;
-  border: 1px solid #244b8c;
-  border-radius: 4px;
-  text-decoration: none;
+/* Fotos y lienzos dentro de los ejercicios */
+.contenedor { max-width: 780px; }
+
+.miniaturas button {
+  width: 88px;
+  border-color: var(--bs-border-color);
 }
 
-.ejercicios a:hover, .ejercicios a:focus-visible {
-  background: #edf3ff;
+.miniaturas button[aria-pressed="true"] {
+  border-color: var(--bs-primary);
+  box-shadow: 0 0 0 2px var(--bs-primary-bg-subtle);
 }
 
-.controles, .miniaturas { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-button, select { font: inherit; padding: 8px 12px; border: 1px solid #244b8c; border-radius: 4px; }
-button { color: white; background: #244b8c; cursor: pointer; }
-button:disabled { opacity: .55; cursor: default; }
-select { color: #202836; background: white; }
+.miniaturas img {
+  display: block;
+  width: 100%;
+  height: 60px;
+  object-fit: cover;
+  border-radius: .25rem;
+}
 
-.miniaturas { margin-bottom: 12px; }
-.miniaturas button { width: 88px; padding: 3px; border: 2px solid #ccd5e2; background: white; }
-.miniaturas button[aria-pressed="true"] { border-color: #244b8c; }
-.miniaturas img { display: block; width: 100%; height: 60px; object-fit: cover; }
-.foto { display: block; width: 100%; height: 320px; object-fit: contain; background: #f4f6fa; }
-.lienzo canvas { display: block; max-width: 100%; height: auto !important; border-radius: 4px; }
+.foto {
+  display: block;
+  width: 100%;
+  height: 320px;
+  object-fit: contain;
+  background: var(--bs-tertiary-bg);
+}
+
+.lienzo canvas {
+  display: block;
+  max-width: 100%;
+  height: auto !important;
+  margin: 0 auto;
+  border-radius: .375rem;
+}
 
 @media (max-width: 440px) {
   .foto { height: 240px; }

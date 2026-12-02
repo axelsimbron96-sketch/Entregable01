@@ -4,20 +4,27 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Clasificador de imágenes</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
   <link rel="stylesheet" href="styles/styles.css">
 </head>
-<body>
-  <main class="contenedor">
-    <a href="index.html">Volver al inicio</a>
-    <h1>Clasificador de imágenes</h1>
-    <p>Selecciona una miniatura para que MobileNet analice la foto.</p>
-    <div class="miniaturas" aria-label="Fotos disponibles">
-      <button type="button" aria-label="Seleccionar foto 1" aria-pressed="true"><img src="images/animal1.jpg" alt=""></button>
-      <button type="button" aria-label="Seleccionar foto 2" aria-pressed="false"><img src="images/animal2.jpg" alt=""></button>
-      <button type="button" aria-label="Seleccionar foto 3" aria-pressed="false"><img src="images/animal3.jpg" alt=""></button>
+<body class="bg-body-tertiary py-4 px-2">
+  <main class="container contenedor bg-white border rounded-3 p-3 p-sm-4">
+    <a class="link-secondary" href="index.html">Volver al inicio</a>
+    <h1 class="h2 mt-3 mb-2">Clasificador de imágenes</h1>
+    <p class="text-body-secondary">Selecciona una miniatura para que MobileNet analice la foto.</p>
+    <div class="row g-3">
+      <div class="col-sm-auto">
+        <div class="miniaturas d-flex flex-wrap flex-sm-column gap-2" role="group" aria-label="Fotos disponibles">
+          <button class="btn btn-outline-primary bg-white p-1" type="button" aria-label="Seleccionar foto 1" aria-pressed="true"><img src="images/animal1.jpg" alt=""></button>
+          <button class="btn btn-outline-primary bg-white p-1" type="button" aria-label="Seleccionar foto 2" aria-pressed="false"><img src="images/animal2.jpg" alt=""></button>
+          <button class="btn btn-outline-primary bg-white p-1" type="button" aria-label="Seleccionar foto 3" aria-pressed="false"><img src="images/animal3.jpg" alt=""></button>
+        </div>
+      </div>
+      <div class="col-sm">
+        <img id="foto" class="foto rounded-2" src="images/animal1.jpg" alt="Foto 1 seleccionada">
+        <p id="estado" class="alert alert-light border py-2 mt-3 mb-0" role="status">Cargando MobileNet…</p>
+      </div>
     </div>
-    <img id="foto" class="foto" src="images/animal1.jpg" alt="Foto 1 seleccionada">
-    <p id="estado" class="nota" role="status">Cargando MobileNet…</p>
   </main>
 
   <script src="https://cdn.jsdelivr.net/npm/p5@2.3.2/lib/p5.js"></script>
